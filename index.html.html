@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ToolKit — Productivity Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);font-family:'Outfit',sans-serif;color:#fff;padding-bottom:60px}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08);position:sticky;top:0;z-index:100}
+  .logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.5px}
+  .logo span{color:#a78bfa}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{font-size:14px;color:rgba(255,255,255,0.6);text-decoration:none;cursor:pointer;transition:color 0.2s}
+  .nav-links a:hover{color:#fff}
+  .nav-badge{background:rgba(167,139,250,0.2);color:#a78bfa;border:1px solid rgba(167,139,250,0.4);border-radius:20px;font-size:12px;padding:6px 16px;cursor:pointer}
+  .hero{text-align:center;padding:80px 40px 50px}
+  .hero-tag{display:inline-block;background:rgba(167,139,250,0.15);border:1px solid rgba(167,139,250,0.3);color:#a78bfa;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:24px}
+  .hero h1{font-family:'Syne',sans-serif;font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.1;background:linear-gradient(135deg,#fff 40%,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
+  .hero p{font-size:17px;color:rgba(255,255,255,0.55);max-width:480px;margin:0 auto 36px;line-height:1.7}
+  .search-bar{display:flex;align-items:center;max-width:480px;margin:0 auto;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:50px;padding:6px 6px 6px 20px;backdrop-filter:blur(10px)}
+  .search-bar input{background:none;border:none;outline:none;color:#fff;font-size:15px;font-family:'Outfit',sans-serif;flex:1}
+  .search-bar input::placeholder{color:rgba(255,255,255,0.35)}
+  .search-btn{background:#7c3aed;color:#fff;border:none;border-radius:40px;padding:10px 22px;font-size:13px;font-family:'Outfit',sans-serif;cursor:pointer;font-weight:500;transition:background 0.2s,transform 0.15s}
+  .search-btn:hover{background:#6d28d9}
+  .search-btn:active{transform:scale(0.97)}
+  .cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:28px 40px 0}
+  .cat-pill{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-radius:30px;padding:7px 18px;font-size:13px;cursor:pointer;transition:all 0.2s}
+  .cat-pill:hover,.cat-pill.active{background:rgba(167,139,250,0.2);border-color:rgba(167,139,250,0.5);color:#fff}
+  .section-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);padding:40px 40px 16px}
+  .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:0 40px}
+  .tool-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:24px;backdrop-filter:blur(16px);cursor:pointer;transition:transform 0.2s,border-color 0.2s,background 0.2s;position:relative;overflow:hidden}
+  .tool-card::before{content:'';position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 80% 20%,rgba(167,139,250,0.08),transparent 60%);pointer-events:none}
+  .tool-card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,0.4);background:rgba(255,255,255,0.09)}
+  .tool-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+  .tool-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;margin-bottom:6px}
+  .tool-card p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6}
+  .tool-tag{display:inline-block;margin-top:14px;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;border-radius:20px;font-size:11px;padding:3px 10px;letter-spacing:0.5px}
+  #tool-view{margin:36px 40px 0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:32px;backdrop-filter:blur(20px);display:none}
+  #tool-view.open{display:block}
+  .tv-header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .tv-back{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);border-radius:10px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:'Outfit',sans-serif;transition:background 0.2s;flex-shrink:0}
+  .tv-back:hover{background:rgba(255,255,255,0.14);color:#fff}
+  .tv-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+  .tool-body label{display:block;font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+  .tool-body input[type=text],.tool-body input[type=number],.tool-body textarea,.tool-body select{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 14px;color:#fff;font-size:14px;font-family:'Outfit',sans-serif;outline:none;margin-bottom:14px;transition:border-color 0.2s}
+  .tool-body input:focus,.tool-body textarea:focus,.tool-body select:focus{border-color:rgba(167,139,250,0.5)}
+  .tool-body select option{background:#302b63}
+  .tool-body textarea{resize:vertical;min-height:90px}
+  .tool-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .tool-row>*{flex:1;min-width:120px}
+  .result-box{background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 18px;font-size:15px;color:#c4b5fd;font-weight:500;min-height:46px;word-break:break-all}
+  .act-btn{background:rgba(124,58,237,0.7);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;font-family:'Outfit',sans-serif;cursor:pointer;font-weight:500;transition:background 0.2s,transform 0.15s}
+  .act-btn:hover{background:rgba(109,40,217,0.9)}
+  .act-btn:active{transform:scale(0.97)}
+  .stats{display:flex;justify-content:center;gap:40px;padding:50px 40px 0;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,#fff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .stat-label{font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px}
+  @media(max-width:600px){.nav{padding:16px 20px}.nav-links{display:none}.hero{padding:50px 20px 30px}.cats,.tools-grid,.section-label{padding-left:20px;padding-right:20px}#tool-view{margin:20px 20px 0}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">Tool<span>Kit</span></div>
+  <div class="nav-links">
+    <a onclick="showGrid()">All Tools</a>
+    <a>Favorites</a>
+    <a>History</a>
+  </div>
+  <div class="nav-badge">Free Forever</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">20+ tools · Zero signup</div>
+  <h1>Your productivity<br>superpower</h1>
+  <p>Fast, beautiful tools for calculations, conversions, timers, and more — all in one place.</p>
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search tools..." oninput="filterTools(this.value)"/>
+    <button class="search-btn">Search</button>
+  </div>
+</div>
+
+<div class="cats">
+  <div class="cat-pill active" onclick="filterCat(this,'all')">All</div>
+  <div class="cat-pill" onclick="filterCat(this,'calculator')">Calculator</div>
+  <div class="cat-pill" onclick="filterCat(this,'converter')">Converter</div>
+  <div class="cat-pill" onclick="filterCat(this,'timer')">Timer</div>
+  <div class="cat-pill" onclick="filterCat(this,'text')">Text</div>
+  <div class="cat-pill" onclick="filterCat(this,'finance')">Finance</div>
+</div>
+
+<div id="grid-section">
+  <div class="section-label">All Tools</div>
+  <div class="tools-grid" id="tools-grid"></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Tools available</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Sign-ups needed</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free forever</div></div>
+  </div>
+</div>
+
+<div id="tool-view">
+  <div class="tv-header">
+    <button class="tv-back" onclick="showGrid()">← Back</button>
+    <div class="tv-title" id="tv-title"></div>
+  </div>
+  <div class="tool-body" id="tool-body"></div>
+</div>
+
+<script>
+const tools=[
+  {id:'age',cat:'calculator',icon:'🎂',color:'#4c1d95',label:'Age Calculator',desc:'Find exact age from birthdate in years, months, days.',tag:'Calculator'},
+  {id:'bmi',cat:'calculator',icon:'⚖️',color:'#1e3a5f',label:'BMI Calculator',desc:'Calculate body mass index with instant health range.',tag:'Calculator'},
+  {id:'perc',cat:'calculator',icon:'%',color:'#065f46',label:'Percentage Calc',desc:'Solve any percentage problem in seconds.',tag:'Calculator'},
+  {id:'loan',cat:'finance',icon:'🏦',color:'#7c2d12',label:'Loan Calculator',desc:'Monthly payments, total cost, interest breakdown.',tag:'Finance'},
+  {id:'tip',cat:'finance',icon:'💸',color:'#713f12',label:'Tip Calculator',desc:'Split bills and calculate tips instantly.',tag:'Finance'},
+  {id:'currency',cat:'converter',icon:'💱',color:'#134e4a',label:'Currency Converter',desc:'Convert between major world currencies.',tag:'Converter'},
+  {id:'length',cat:'converter',icon:'📏',color:'#1e3a5f',label:'Length Converter',desc:'km, miles, feet, meters, inches & more.',tag:'Converter'},
+  {id:'weight',cat:'converter',icon:'🏋️',color:'#312e81',label:'Weight Converter',desc:'kg, lbs, stone, oz — convert instantly.',tag:'Converter'},
+  {id:'temp',cat:'converter',icon:'🌡️',color:'#7f1d1d',label:'Temperature',desc:'Celsius, Fahrenheit, Kelvin conversions.',tag:'Converter'},
+  {id:'timer',cat:'timer',icon:'⏱️',color:'#1e3a5f',label:'Stopwatch',desc:'Precision stopwatch with lap support.',tag:'Timer'},
+  {id:'countdown',cat:'timer',icon:'⏳',color:'#4c1d95',label:'Countdown Timer',desc:'Set a custom countdown with alarm.',tag:'Timer'},
+  {id:'pomodoro',cat:'timer',icon:'🍅',color:'#7f1d1d',label:'Pomodoro Timer',desc:'25/5 focus sessions to boost productivity.',tag:'Timer'},
+  {id:'wc',cat:'text',icon:'📝',color:'#065f46',label:'Word Counter',desc:'Count words, characters, sentences & reading time.',tag:'Text'},
+  {id:'case',cat:'text',icon:'Aa',color:'#134e4a',label:'Case Converter',desc:'UPPER, lower, Title, camelCase and more.',tag:'Text'},
+  {id:'lorem',cat:'text',icon:'📄',color:'#312e81',label:'Lorem Generator',desc:'Generate placeholder text in any length.',tag:'Text'},
+  {id:'speed',cat:'calculator',icon:'🚗',color:'#1e3a5f',label:'Speed Calculator',desc:'Distance, speed, time — solve any variable.',tag:'Calculator'},
+  {id:'data',cat:'converter',icon:'💾',color:'#065f46',label:'Data Size Converter',desc:'Bytes, KB, MB, GB, TB conversions.',tag:'Converter'},
+  {id:'random',cat:'calculator',icon:'🎲',color:'#4c1d95',label:'Random Number',desc:'Generate random numbers in any range.',tag:'Calculator'},
+  {id:'timezone',cat:'converter',icon:'🌍',color:'#134e4a',label:'Timezone Converter',desc:'Convert times across world time zones.',tag:'Converter'},
+  {id:'area',cat:'calculator',icon:'📐',color:'#7c2d12',label:'Area Calculator',desc:'Area of rectangle, circle, triangle, and more.',tag:'Calculator'},
+];
+
+let currentCat='all',currentSearch='';
+
+function renderGrid(){
+  const g=document.getElementById('tools-grid');
+  const filtered=tools.filter(t=>{
+    const mc=currentCat==='all'||t.cat===currentCat;
+    const ms=t.label.toLowerCase().includes(currentSearch)||t.desc.toLowerCase().includes(currentSearch);
+    return mc&&ms;
+  });
+  g.innerHTML=filtered.map(t=>`
+    <div class="tool-card" onclick="openTool('${t.id}')">
+      <div class="tool-icon" style="background:${t.color}22;border:1px solid ${t.color}55;font-size:${t.icon.length>2?'14px':'22px'}">${t.icon}</div>
+      <h3>${t.label}</h3>
+      <p>${t.desc}</p>
+      <span class="tool-tag">${t.tag}</span>
+    </div>
+  `).join('');
+  if(!filtered.length) g.innerHTML='<p style="color:rgba(255,255,255,0.35);padding:20px">No tools found.</p>';
+}
+
+function filterCat(el,cat){
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  currentCat=cat;
+  renderGrid();
+}
+
+function filterTools(val){
+  currentSearch=val.toLowerCase();
+  renderGrid();
+}
+
+function showGrid(){
+  document.getElementById('grid-section').style.display='';
+  document.getElementById('tool-view').classList.remove('open');
+}
+
+const toolDefs={
+  age:{title:'Age Calculator',html:`<label>Date of Birth</label><input type="text" id="dob" placeholder="e.g. 1990-06-15"/><button class="act-btn" onclick="calcAge()">Calculate Age</button><div class="result-box" id="age-res" style="margin-top:14px">Your age will appear here</div>`,init:()=>{}},
+  bmi:{title:'BMI Calculator',html:`<div class="tool-row"><div><label>Weight (kg)</label><input type="number" id="bmi-w" placeholder="70"/></div><div><label>Height (cm)</label><input type="number" id="bmi-h" placeholder="175"/></div></div><button class="act-btn" onclick="calcBMI()">Calculate BMI</button><div class="result-box" id="bmi-res" style="margin-top:14px">Your BMI will appear here</div>`,init:()=>{}},
+  perc:{title:'Percentage Calculator',html:`<div class="tool-row"><div><label>Value</label><input type="number" id="pv" placeholder="50"/></div><div><label>Of total</label><input type="number" id="pt" placeholder="200"/></div></div><button class="act-btn" onclick="calcPerc()">Calculate</button><div class="result-box" id="perc-res" style="margin-top:14px">Result will appear here</div>`,init:()=>{}},
+  loan:{title:'Loan Calculator',html:`<div class="tool-row"><div><label>Loan Amount ($)</label><input type="number" id="la" placeholder="10000"/></div><div><label>Annual Rate (%)</label><input type="number" id="lr" placeholder="5"/></div></div><label>Loan Term (months)</label><input type="number" id="lt" placeholder="36"/><button class="act-btn" onclick="calcLoan()">Calculate</button><div class="result-box" id="loan-res" style="margin-top:14px">Payment info here</div>`,init:()=>{}},
+  tip:{title:'Tip Calculator',html:`<div class="tool-row"><div><label>Bill Amount ($)</label><input type="number" id="bill" placeholder="50"/></div><div><label>Tip %</label><input type="number" id="tip-p" placeholder="15"/></div></div><label>Number of People</label><input type="number" id="split" placeholder="2"/><button class="act-btn" onclick="calcTip()">Calculate</button><div class="result-box" id="tip-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  currency:{title:'Currency Converter',html:`<div class="tool-row"><div><label>Amount</label><input type="number" id="cur-amt" placeholder="100"/></div><div><label>From</label><select id="cur-from"><option value="1">USD</option><option value="0.93">EUR</option><option value="0.79">GBP</option><option value="149">JPY</option><option value="276.5">PKR</option><option value="1.37">CAD</option></select></div><div><label>To</label><select id="cur-to"><option value="276.5">PKR</option><option value="1">USD</option><option value="0.93">EUR</option><option value="0.79">GBP</option><option value="149">JPY</option><option value="1.37">CAD</option></select></div></div><button class="act-btn" onclick="convertCur()">Convert</button><div class="result-box" id="cur-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  length:{title:'Length Converter',html:`<div class="tool-row"><div><label>Value</label><input type="number" id="len-v" placeholder="1"/></div><div><label>From</label><select id="len-f"><option value="1">Meters</option><option value="1000">Kilometers</option><option value="0.3048">Feet</option><option value="0.0254">Inches</option><option value="1609.34">Miles</option></select></div><div><label>To</label><select id="len-t"><option value="3.28084">Feet</option><option value="1">Meters</option><option value="0.001">Kilometers</option><option value="39.3701">Inches</option><option value="0.000621371">Miles</option></select></div></div><button class="act-btn" onclick="convertLen()">Convert</button><div class="result-box" id="len-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  weight:{title:'Weight Converter',html:`<div class="tool-row"><div><label>Value</label><input type="number" id="wt-v" placeholder="70"/></div><div><label>From</label><select id="wt-f"><option value="1">kg</option><option value="0.453592">lbs</option><option value="0.0283495">oz</option><option value="6.35029">stone</option></select></div><div><label>To</label><select id="wt-t"><option value="2.20462">lbs</option><option value="1">kg</option><option value="35.274">oz</option><option value="0.157473">stone</option></select></div></div><button class="act-btn" onclick="convertWt()">Convert</button><div class="result-box" id="wt-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  temp:{title:'Temperature Converter',html:`<div class="tool-row"><div><label>Value</label><input type="number" id="tmp-v" placeholder="100"/></div><div><label>From</label><select id="tmp-f"><option>Celsius</option><option>Fahrenheit</option><option>Kelvin</option></select></div><div><label>To</label><select id="tmp-t"><option>Fahrenheit</option><option>Celsius</option><option>Kelvin</option></select></div></div><button class="act-btn" onclick="convertTemp()">Convert</button><div class="result-box" id="tmp-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  timer:{title:'Stopwatch',html:`<div style="text-align:center;padding:10px 0"><div id="sw-display" style="font-family:'Syne',sans-serif;font-size:52px;font-weight:700;color:#c4b5fd;letter-spacing:2px">00:00.00</div><div style="display:flex;gap:12px;justify-content:center;margin-top:20px"><button class="act-btn" id="sw-start" onclick="swStart()">Start</button><button class="act-btn" onclick="swReset()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15)">Reset</button><button class="act-btn" onclick="swLap()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15)">Lap</button></div><div id="sw-laps" style="margin-top:20px;max-height:150px;overflow-y:auto;font-size:13px;color:rgba(255,255,255,0.5)"></div></div>`,init:initSW},
+  countdown:{title:'Countdown Timer',html:`<div class="tool-row"><div><label>Hours</label><input type="number" id="cd-h" placeholder="0" min="0"/></div><div><label>Minutes</label><input type="number" id="cd-m" placeholder="5" min="0" max="59"/></div><div><label>Seconds</label><input type="number" id="cd-s" placeholder="0" min="0" max="59"/></div></div><div style="display:flex;gap:12px;margin-bottom:14px"><button class="act-btn" onclick="cdStart()">Start</button><button class="act-btn" onclick="cdStop()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15)">Stop</button><button class="act-btn" onclick="cdReset()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15)">Reset</button></div><div id="cd-display" style="font-family:'Syne',sans-serif;font-size:52px;font-weight:700;color:#c4b5fd;text-align:center;padding:10px">00:05:00</div>`,init:()=>{}},
+  pomodoro:{title:'Pomodoro Timer',html:`<div style="text-align:center;padding:10px 0"><div id="pom-mode" style="font-size:13px;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Focus Session</div><div id="pom-display" style="font-family:'Syne',sans-serif;font-size:64px;font-weight:700;color:#c4b5fd">25:00</div><div id="pom-bar-wrap" style="background:rgba(255,255,255,0.1);border-radius:20px;height:6px;margin:16px 0;overflow:hidden"><div id="pom-bar" style="background:#7c3aed;height:100%;width:0%;border-radius:20px;transition:width 1s linear"></div></div><div style="display:flex;gap:12px;justify-content:center;margin-top:8px"><button class="act-btn" id="pom-btn" onclick="pomToggle()">Start Focus</button><button class="act-btn" onclick="pomReset()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15)">Reset</button></div><div id="pom-count" style="margin-top:16px;font-size:13px;color:rgba(255,255,255,0.4)">Sessions completed: 0</div></div>`,init:()=>{}},
+  wc:{title:'Word Counter',html:`<label>Paste your text here</label><textarea id="wc-txt" placeholder="Start typing or paste your text..." oninput="countWords()"></textarea><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"><div class="result-box" style="text-align:center"><div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px">Words</div><div id="wc-words">0</div></div><div class="result-box" style="text-align:center"><div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px">Chars</div><div id="wc-chars">0</div></div><div class="result-box" style="text-align:center"><div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px">Sentences</div><div id="wc-sents">0</div></div><div class="result-box" style="text-align:center"><div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px">Read time</div><div id="wc-read">0s</div></div></div>`,init:()=>{}},
+  case:{title:'Case Converter',html:`<label>Input text</label><textarea id="case-in" placeholder="Type or paste your text..."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="act-btn" onclick="doCase('upper')">UPPER</button><button class="act-btn" onclick="doCase('lower')">lower</button><button class="act-btn" onclick="doCase('title')">Title</button><button class="act-btn" onclick="doCase('camel')">camelCase</button><button class="act-btn" onclick="doCase('snake')">snake_case</button></div><label>Output</label><div class="result-box" id="case-out" style="font-family:monospace;font-size:13px;white-space:pre-wrap">Result here</div>`,init:()=>{}},
+  lorem:{title:'Lorem Ipsum Generator',html:`<div class="tool-row"><div><label>Paragraphs</label><input type="number" id="lorem-n" value="2" min="1" max="10"/></div></div><button class="act-btn" onclick="genLorem()">Generate</button><div class="result-box" id="lorem-out" style="margin-top:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;max-height:220px;overflow-y:auto">Click generate...</div>`,init:()=>{}},
+  speed:{title:'Speed Calculator',html:`<div class="tool-row"><div><label>Distance (km)</label><input type="number" id="sp-d" placeholder="100"/></div><div><label>Time (hours)</label><input type="number" id="sp-t" placeholder="2"/></div></div><button class="act-btn" onclick="calcSpeed()">Calculate Speed</button><div class="result-box" id="speed-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  data:{title:'Data Size Converter',html:`<div class="tool-row"><div><label>Value</label><input type="number" id="ds-v" placeholder="1"/></div><div><label>From</label><select id="ds-f"><option value="1">Bytes</option><option value="1024">KB</option><option value="1048576">MB</option><option value="1073741824">GB</option><option value="1099511627776">TB</option></select></div><div><label>To</label><select id="ds-t"><option value="1048576">MB</option><option value="1">Bytes</option><option value="1024">KB</option><option value="1073741824">GB</option></select></div></div><button class="act-btn" onclick="convertData()">Convert</button><div class="result-box" id="ds-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  random:{title:'Random Number Generator',html:`<div class="tool-row"><div><label>Min</label><input type="number" id="rn-min" value="1"/></div><div><label>Max</label><input type="number" id="rn-max" value="100"/></div></div><button class="act-btn" onclick="genRandom()">Generate</button><div class="result-box" id="rn-res" style="margin-top:14px;font-size:36px;text-align:center;padding:20px">?</div>`,init:()=>{}},
+  timezone:{title:'Timezone Converter',html:`<div class="tool-row"><div><label>Time</label><input type="text" id="tz-time" placeholder="14:30"/></div><div><label>From</label><select id="tz-f"><option value="0">UTC</option><option value="5">PKT (UTC+5)</option><option value="-5">EST (UTC-5)</option><option value="-8">PST (UTC-8)</option><option value="1">CET (UTC+1)</option><option value="5.5">IST (UTC+5:30)</option></select></div><div><label>To</label><select id="tz-t"><option value="-5">EST (UTC-5)</option><option value="0">UTC</option><option value="5">PKT (UTC+5)</option><option value="-8">PST (UTC-8)</option><option value="1">CET (UTC+1)</option></select></div></div><button class="act-btn" onclick="convertTZ()">Convert</button><div class="result-box" id="tz-res" style="margin-top:14px">Result here</div>`,init:()=>{}},
+  area:{title:'Area Calculator',html:`<label>Shape</label><select id="area-shape" onchange="areaShape()"><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="tri">Triangle</option></select><div id="area-inputs"></div><button class="act-btn" onclick="calcArea()">Calculate</button><div class="result-box" id="area-res" style="margin-top:14px">Result here</div>`,init:()=>{areaShape();}},
+};
+
+function openTool(id){
+  const def=toolDefs[id];
+  if(!def)return;
+  document.getElementById('grid-section').style.display='none';
+  document.getElementById('tv-title').textContent=def.title;
+  document.getElementById('tool-body').innerHTML=def.html;
+  document.getElementById('tool-view').classList.add('open');
+  clearTimers();
+  def.init&&def.init();
+}
+
+function calcAge(){const dob=new Date(document.getElementById('dob').value);if(isNaN(dob)){document.getElementById('age-res').textContent='Please enter a valid date (YYYY-MM-DD)';return;}const now=new Date();let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();if(d<0){m--;d+=30;}if(m<0){y--;m+=12;}document.getElementById('age-res').textContent=`${y} years, ${m} months, ${d} days`;}
+function calcBMI(){const w=parseFloat(document.getElementById('bmi-w').value),h=parseFloat(document.getElementById('bmi-h').value)/100;if(!w||!h)return;const bmi=(w/(h*h)).toFixed(1);let cat=bmi<18.5?'Underweight':bmi<25?'Normal weight':bmi<30?'Overweight':'Obese';document.getElementById('bmi-res').textContent=`BMI: ${bmi} — ${cat}`;}
+function calcPerc(){const v=parseFloat(document.getElementById('pv').value),t=parseFloat(document.getElementById('pt').value);if(isNaN(v)||isNaN(t)||t===0)return;document.getElementById('perc-res').textContent=`${v} is ${((v/t)*100).toFixed(2)}% of ${t}`;}
+function calcLoan(){const p=parseFloat(document.getElementById('la').value),r=parseFloat(document.getElementById('lr').value)/100/12,n=parseInt(document.getElementById('lt').value);if(!p||!r||!n)return;const m=(p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);document.getElementById('loan-res').textContent=`Monthly: $${m.toFixed(2)} · Total: $${(m*n).toFixed(2)} · Interest: $${(m*n-p).toFixed(2)}`;}
+function calcTip(){const b=parseFloat(document.getElementById('bill').value),tp=parseFloat(document.getElementById('tip-p').value),sp=parseInt(document.getElementById('split').value)||1;if(!b||!tp)return;const tip=b*tp/100,total=b+tip;document.getElementById('tip-res').textContent=`Tip: $${tip.toFixed(2)} · Total: $${total.toFixed(2)} · Per person: $${(total/sp).toFixed(2)}`;}
+function convertCur(){const amt=parseFloat(document.getElementById('cur-amt').value),from=parseFloat(document.getElementById('cur-from').value),to=parseFloat(document.getElementById('cur-to').value);if(isNaN(amt))return;document.getElementById('cur-res').textContent=(amt/from*to).toFixed(2);}
+function convertLen(){const v=parseFloat(document.getElementById('len-v').value),f=parseFloat(document.getElementById('len-f').value),t=parseFloat(document.getElementById('len-t').value);document.getElementById('len-res').textContent=(v*f*t).toFixed(4);}
+function convertWt(){const v=parseFloat(document.getElementById('wt-v').value),f=parseFloat(document.getElementById('wt-f').value),t=parseFloat(document.getElementById('wt-t').value);document.getElementById('wt-res').textContent=(v*f*t).toFixed(4);}
+function convertTemp(){const v=parseFloat(document.getElementById('tmp-v').value),f=document.getElementById('tmp-f').value,t=document.getElementById('tmp-t').value;let c;if(f==='Celsius')c=v;else if(f==='Fahrenheit')c=(v-32)*5/9;else c=v-273.15;let res;if(t==='Celsius')res=c;else if(t==='Fahrenheit')res=c*9/5+32;else res=c+273.15;document.getElementById('tmp-res').textContent=res.toFixed(2)+'° '+t;}
+function calcSpeed(){const d=parseFloat(document.getElementById('sp-d').value),t=parseFloat(document.getElementById('sp-t').value);if(!d||!t)return;document.getElementById('speed-res').textContent=`Speed: ${(d/t).toFixed(2)} km/h`;}
+function convertData(){const v=parseFloat(document.getElementById('ds-v').value),f=parseFloat(document.getElementById('ds-f').value),t=parseFloat(document.getElementById('ds-t').value);document.getElementById('ds-res').textContent=(v*f/t).toFixed(6);}
+function genRandom(){const mn=parseInt(document.getElementById('rn-min').value),mx=parseInt(document.getElementById('rn-max').value);document.getElementById('rn-res').textContent=Math.floor(Math.random()*(mx-mn+1))+mn;}
+function convertTZ(){const t=document.getElementById('tz-time').value;const[h,m]=t.split(':').map(Number);if(isNaN(h))return;const from=parseFloat(document.getElementById('tz-f').value),to=parseFloat(document.getElementById('tz-t').value);let total=h*60+(m||0)-from*60+to*60;total=((total%1440)+1440)%1440;const rh=Math.floor(total/60),rm=total%60;document.getElementById('tz-res').textContent=`${String(rh).padStart(2,'0')}:${String(rm).padStart(2,'0')}`;}
+function areaShape(){const s=document.getElementById('area-shape').value;let html='';if(s==='rect')html=`<div class="tool-row"><div><label>Width</label><input type="number" id="a1" placeholder="5"/></div><div><label>Height</label><input type="number" id="a2" placeholder="3"/></div></div>`;else if(s==='circle')html=`<label>Radius</label><input type="number" id="a1" placeholder="7"/>`;else html=`<div class="tool-row"><div><label>Base</label><input type="number" id="a1" placeholder="6"/></div><div><label>Height</label><input type="number" id="a2" placeholder="4"/></div></div>`;document.getElementById('area-inputs').innerHTML=html;}
+function calcArea(){const s=document.getElementById('area-shape').value,a1=parseFloat(document.getElementById('a1').value);let res;if(s==='rect'){const a2=parseFloat(document.getElementById('a2').value);res=(a1*a2).toFixed(2);}else if(s==='circle'){res=(Math.PI*a1*a1).toFixed(2);}else{const a2=parseFloat(document.getElementById('a2').value);res=(0.5*a1*a2).toFixed(2);}document.getElementById('area-res').textContent=`Area: ${res} units²`;}
+function countWords(){const txt=document.getElementById('wc-txt').value;const words=txt.trim()?txt.trim().split(/\s+/).length:0;document.getElementById('wc-words').textContent=words;document.getElementById('wc-chars').textContent=txt.length;document.getElementById('wc-sents').textContent=txt.split(/[.!?]+/).filter(Boolean).length;const secs=Math.round(words/200*60);document.getElementById('wc-read').textContent=secs<60?secs+'s':Math.floor(secs/60)+'m '+secs%60+'s';}
+function doCase(type){const t=document.getElementById('case-in').value;let r;if(type==='upper')r=t.toUpperCase();else if(type==='lower')r=t.toLowerCase();else if(type==='title')r=t.replace(/\w\S*/g,w=>w[0].toUpperCase()+w.slice(1).toLowerCase());else if(type==='camel')r=t.toLowerCase().replace(/[^a-z0-9]+(.)/g,(_,c)=>c.toUpperCase());else r=t.toLowerCase().replace(/\s+/g,'_');document.getElementById('case-out').textContent=r;}
+function genLorem(){const n=parseInt(document.getElementById('lorem-n').value)||1;const p='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';document.getElementById('lorem-out').textContent=Array(n).fill(p).join('\n\n');}
+
+let swInterval,swStart_,swRunning=false,swElapsed=0,lapCount=0;
+function initSW(){swRunning=false;swElapsed=0;lapCount=0;}
+function swStart(){if(!swRunning){swStart_=Date.now()-swElapsed;swInterval=setInterval(()=>{swElapsed=Date.now()-swStart_;updateSW();},50);swRunning=true;document.getElementById('sw-start').textContent='Pause';}else{clearInterval(swInterval);swRunning=false;document.getElementById('sw-start').textContent='Resume';}}
+function updateSW(){const t=swElapsed,ms=Math.floor(t/10)%100,s=Math.floor(t/1000)%60,m=Math.floor(t/60000);document.getElementById('sw-display').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(ms).padStart(2,'0')}`;}
+function swReset(){clearInterval(swInterval);swRunning=false;swElapsed=0;lapCount=0;document.getElementById('sw-display').textContent='00:00.00';document.getElementById('sw-start').textContent='Start';document.getElementById('sw-laps').innerHTML='';}
+function swLap(){if(!swRunning)return;lapCount++;const el=document.getElementById('sw-display').textContent;document.getElementById('sw-laps').innerHTML=`<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.08)">Lap ${lapCount}: ${el}</div>`+document.getElementById('sw-laps').innerHTML;}
+
+let cdInterval,cdLeft=300;
+function cdStart(){clearInterval(cdInterval);const h=parseInt(document.getElementById('cd-h').value)||0,m=parseInt(document.getElementById('cd-m').value)||0,s=parseInt(document.getElementById('cd-s').value)||0;if(h+m+s>0)cdLeft=h*3600+m*60+s;cdInterval=setInterval(()=>{if(cdLeft<=0){clearInterval(cdInterval);document.getElementById('cd-display').textContent="Time's up!";return;}cdLeft--;updCD();},1000);}
+function cdStop(){clearInterval(cdInterval);}
+function cdReset(){clearInterval(cdInterval);cdLeft=300;updCD();}
+function updCD(){const h=Math.floor(cdLeft/3600),m=Math.floor(cdLeft%3600/60),s=cdLeft%60;document.getElementById('cd-display').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+
+let pomTimer,pomLeft=25*60,pomFocus=true,pomSessions=0,pomRunning=false;
+const POM_FOCUS=25*60,POM_BREAK=5*60;
+function pomToggle(){if(!pomRunning){pomTimer=setInterval(pomTick,1000);pomRunning=true;document.getElementById('pom-btn').textContent='Pause';}else{clearInterval(pomTimer);pomRunning=false;document.getElementById('pom-btn').textContent='Resume';}}
+function pomTick(){pomLeft--;const total=pomFocus?POM_FOCUS:POM_BREAK;document.getElementById('pom-bar').style.width=((1-pomLeft/total)*100)+'%';const m=Math.floor(pomLeft/60),s=pomLeft%60;document.getElementById('pom-display').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(pomLeft<=0){clearInterval(pomTimer);pomRunning=false;if(pomFocus){pomSessions++;document.getElementById('pom-count').textContent='Sessions completed: '+pomSessions;pomFocus=false;pomLeft=POM_BREAK;document.getElementById('pom-mode').textContent='Break Time!';}else{pomFocus=true;pomLeft=POM_FOCUS;document.getElementById('pom-mode').textContent='Focus Session';}document.getElementById('pom-btn').textContent='Start '+(pomFocus?'Focus':'Break');document.getElementById('pom-bar').style.width='0%';const m2=Math.floor(pomLeft/60),s2=pomLeft%60;document.getElementById('pom-display').textContent=`${String(m2).padStart(2,'0')}:${String(s2).padStart(2,'0')}`;}}
+function pomReset(){clearInterval(pomTimer);pomRunning=false;pomFocus=true;pomLeft=POM_FOCUS;pomSessions=0;document.getElementById('pom-display').textContent='25:00';document.getElementById('pom-mode').textContent='Focus Session';document.getElementById('pom-bar').style.width='0%';document.getElementById('pom-btn').textContent='Start Focus';document.getElementById('pom-count').textContent='Sessions completed: 0';}
+
+function clearTimers(){clearInterval(swInterval);clearInterval(cdInterval);clearInterval(pomTimer);swRunning=false;pomRunning=false;}
+
+renderGrid();
+</script>
+</body>
+</html>
